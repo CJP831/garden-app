@@ -61,6 +61,14 @@ class GardenAdviceCliTests(unittest.TestCase):
         self.assertIn("No advice for this type of plant.", output)
         self.assertIn("No plant recommendations for this season.", output)
 
+    def test_fall_and_autumn_inputs_are_equivalent(self):
+        """
+        Treat fall as another name for autumn, including normalized input.
+        """
+        fall = self.run_advice(" FALL ", "flower")
+        self.assertEqual(fall, self.run_advice("autumn", "flower"))
+        self.assertIn("kale, spinach, and pansies", fall)
+
 
 class GardenAdviceTests(unittest.TestCase):
     """
@@ -109,6 +117,13 @@ class GardenAdviceTests(unittest.TestCase):
         self.assertIn("No advice for this season.", advice)
         self.assertIn("No advice for this type of plant.", advice)
         self.assertIn("Plants to consider for spring:", advice)
+
+    def test_fall_and_autumn_generate_the_same_advice(self):
+        """Use the same season for direct calls to the advice generator."""
+        self.assertEqual(
+            generate_advice("fall", "flower"),
+            generate_advice("autumn", "flower"),
+        )
 
 
 if __name__ == "__main__":
