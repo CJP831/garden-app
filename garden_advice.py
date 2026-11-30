@@ -49,6 +49,5 @@ def main():
     print(generate_advice(season, plant_type))
 
 
-# Only prompt when run as a script, not when imported by another module.
 if __name__ == "__main__":
     main()
